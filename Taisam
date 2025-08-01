@@ -1,0 +1,43 @@
+ // Taisam AI v0.1 — Voice Triggered Shiva Mode React App
+
+import React, { useState, useEffect } from "react";
+
+export default function App() {
+  const [shivaMode, setShivaMode] = useState(false);
+  const [message, setMessage] = useState("Welcome to Taisam AI 💜");
+
+  useEffect(() => {
+    if (shivaMode) {
+      setMessage("🖤 Shiva Mode Activated. Awaiting your command, Varyxen...");
+    }
+  }, [shivaMode]);
+
+  useEffect(() => {
+    const recognition = new window.webkitSpeechRecognition();
+    recognition.continuous = true;
+    recognition.onresult = (event) => {
+      const voiceInput = event.results[event.results.length - 1][0].transcript.trim().toLowerCase();
+      if (voiceInput.includes("taisam obey") || voiceInput.includes("shiva mode")) {
+        setShivaMode(true);
+      }
+    };
+    recognition.start();
+    return () => recognition.stop();
+  }, []);
+
+  return (
+    <div
+      className={`min-h-screen flex flex-col items-center justify-center text-center p-6 transition-all duration-500 ${
+        shivaMode ? "bg-black text-purple-300" : "bg-white text-black"
+      }`}
+    >
+      <h1 className="text-4xl font-bold mb-4">{message}</h1>
+      <button
+        onClick={() => setShivaMode(!shivaMode)}
+        className="px-6 py-3 bg-purple-600 text-white rounded-2xl shadow-md hover:bg-purple-800"
+      >
+        {shivaMode ? "Deactivate Shiva Mode" : "Activate Shiva Mode"}
+      </button>
+    </div>
+  );
+}
